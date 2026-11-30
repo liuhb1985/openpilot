@@ -107,19 +107,6 @@
     },
     {
       "group": "조향튜닝",
-      "name": "LateralTorqueFilter",
-      "title": "_LateralTorqueFilter(0ms)",
-      "descr": "横向：误差低通滤波(0ms)\n滤除高频噪声，建议50-100ms以减少微抖动。",
-      "egroup": "LAT",
-      "etitle": "_LateralTorqueFilter(0ms)",
-      "edescr": "Lateral Error Filter - Low pass filter for error, recommended 50-100ms.",
-      "min": 0,
-      "max": 200,
-      "default": 0,
-      "unit": 1
-    },
-    {
-      "group": "조향튜닝",
       "name": "LatMpcPathCost",
       "title": "*LATMPC.PathCost(200)",
       "descr": "(레인모드) 경로추종가중치 \n 높으면 경로우선시함.",

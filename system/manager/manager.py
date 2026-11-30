@@ -77,13 +77,6 @@ def get_default_params():
     ("AutoTurnControlTurnEnd", "6"),  # 自动转向: 转弯结束提前量 (距离=速度x时间, 秒)
     ("AutoTurnMapChange", "0"),  # 自动转向: 转弯时自动切换地图渲染: 0:关闭, 1:开启
 
-    ("NightGainEnable", "0"),  # 夜间增益增强: 0:关闭(默认), 1:开启(画面过暗时自动增亮长焦,约5秒后生效)
-    ("NightGainTargetY", "90"),  # 夜间增益目标亮度 (20~200, 画面增亮到的平均亮度值)
-    ("NightGainMax", "20"),  # 夜间增益最大倍数 x10 (10~40, 即 1.0~4.0 倍)
-    ("NightWideSwitch", "1"),  # 夜间广角兜底: 0:关闭, 1:开启(长焦极端过暗时广角接管模型主输入,约5秒后生效)
-    ("NightWideDarkY", "48"),  # 广角接管阈值: 长焦平均亮度低于此值(10~120)连续20帧切广角
-    ("NightWideBrightY", "60"),  # 恢复长焦阈值: 长焦平均亮度高于此值(20~160)连续20帧切回
-
     ("AutoNaviSpeedCtrlEnd", "7"),  # 导航限速控制结束提前量
     ("AutoNaviSpeedCtrlMode", "3"),  # 导航限速模式: 0:不减速, 1:仅测速摄像头, 2:+减速带, 3:+移动测速
     ("AutoNaviSpeedBumpTime", "1"),  # 减速带提前减速时间 (秒)
@@ -170,7 +163,6 @@ def get_default_params():
     ("LatMpcAccelCost", "120"),  # 侧向 MPC 加速度代价系数
     ("LatMpcJerkCost", "4"),  # 侧向 MPC Jerk 代价系数 (恢复备份值 4)
     ("LatMpcSteeringRateCost", "800"),  # 侧向 MPC 转向速率代价系数 (调低转向更积极; 800=防摇晃平衡值, 备份中的 7 为极激进)
-    ("LateralTorqueFilter", "0"),  # 横向扭矩低通滤波 (默认关闭)
     ("LatMpcInputOffset", "4"),  # 侧向 MPC 路径输入偏置
     ("CustomSteerMax", "0"),  # 自定义最大转向扭矩上限 (0:用车厂默认, >0:自定义Nm值)
     ("CustomSteerDeltaUp", "0"),  # 自定义最大增扭速率 (0:用车厂默认, >0:自定义值)
@@ -180,15 +172,6 @@ def get_default_params():
     ("SpeedFromPCM", "2"),  # 巡航速度来源: 1:车辆仪表PCM, 2:openpilot内部管理 (丰田必须1, 本田设3)
     ("SteerActuatorDelay", "25"),  # 转向执行延迟补偿时间 (0.25s，恢复稳定横向控制)
     ("LatSmoothSec", "13"),  # 横向平滑处理时长系数 (恢复备份值 13)
-    ("LatLcSmoothSec", "22"),  # 变道平滑系数 x0.01秒
-    ("LatStraightSmoothSec", "14"),  # 直道曲率平滑系数 x0.01秒
-    ("LatCurveSmoothSec", "5"),  # 弯道曲率平滑系数 x0.01秒
-    ("LatStraightDz", "135"),  # 直道误差死区倍率 x0.01
-    ("LatCurveDz", "55"),  # 弯道误差死区倍率 x0.01
-    ("LatDampCurve", "55"),  # 弯道阻尼倍率 x0.01
-    ("LatLowSpeedCurveAtten", "35"),  # 低速补偿在弯道中的保留比例 x0.01
-    ("LatStraightFfTau", "25"),  # 直道前馈平滑时间 x0.01秒
-    ("LatStraightFfScale", "80"),  # 直道前馈保留比例 x0.01
     ("MaxTimeOffroadMin", "60"),  # 无操作后最大休眠前运行时长 (分)
     ("DisableDM", "1"),  # 驾驶员监控: 0:开启DM, 1:禁用DM（慎用）
     ("EnableConnect", "0"),  # 联网连接: 0:禁用(设备可能被Comma封禁), 1/2:启用

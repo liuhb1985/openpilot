@@ -28,7 +28,6 @@ from openpilot.common.params import Params
 
 LOW_SPEED_X = [0, 10, 20, 30]
 LOW_SPEED_Y = [15, 13, 10, 5]
-LOW_SPEED_Y_NN = [12, 3, 1, 0]
 
 LAT_PLAN_MIN_IDX = 5
 
@@ -119,7 +118,6 @@ class LatControlTorque(LatControl):
       self.nn_time_offset = CP.steerActuatorDelay + 0.2
       future_times = [0.3, 0.6, 1.0, 1.5] # seconds in the future
       self.nn_future_times = [i + self.nn_time_offset for i in future_times]
-      self.nn_future_times_np = np.array(self.nn_future_times)
 
       # setup past time offsets
       self.past_times = [-0.3, -0.2, -0.1]
@@ -127,7 +125,6 @@ class LatControlTorque(LatControl):
       self.history_frame_offsets = [history_check_frames[0] - i for i in history_check_frames]
       self.lateral_accel_desired_deque = deque(maxlen=history_check_frames[0])
       self.roll_deque = deque(maxlen=history_check_frames[0])
-      self.error_deque = deque(maxlen=history_check_frames[0])
       self.past_future_len = len(self.past_times) + len(self.nn_future_times)
 
     self.actual_curvature_ema = 0.0

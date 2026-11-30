@@ -179,8 +179,7 @@ class UnifiedParams:
             "AutoEnTurnNewLaneTimeH": 20,      # 高速切入新车道后的稳定时间
             "AutoEnTurnNewLaneTime": 15,       # 市区切入新车道后的稳定时间
             "NewLaneWidthDiff": 8,
-            "LateralTorqueKd": 0,
-            "LateralTorqueFilter": 0
+            "LateralTorqueKd": 0
         }
 
     def get_bool(self, key, block=False):
