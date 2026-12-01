@@ -281,7 +281,17 @@ class Controls:
     hudControl.leadDPath = leadOne.dPath
 
     meta = self.sm['modelV2'].meta
-    hudControl.modelDesire = 1 if meta.desire == log.Desire.turnLeft else 2 if meta.desire == log.Desire.turnRight else 0
+    # 值域对齐现代车控制器：1=左转, 2=右转, 3=左变道, 4=右变道
+    if meta.desire == log.Desire.turnLeft:
+      hudControl.modelDesire = 1
+    elif meta.desire == log.Desire.turnRight:
+      hudControl.modelDesire = 2
+    elif meta.desire == log.Desire.laneChangeLeft:
+      hudControl.modelDesire = 3
+    elif meta.desire == log.Desire.laneChangeRight:
+      hudControl.modelDesire = 4
+    else:
+      hudControl.modelDesire = 0
 
     self._update_side("left",  radarState.leadsLeft2,  meta.distanceToRoadEdgeLeft,  CS.leftBlindspot, hudControl)
     self._update_side("right", radarState.leadsRight2, meta.distanceToRoadEdgeRight, CS.rightBlindspot, hudControl)

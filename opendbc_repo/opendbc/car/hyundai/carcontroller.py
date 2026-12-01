@@ -132,6 +132,7 @@ class CarController(CarControllerBase):
     self.camera_scc_params = self.params_op.get_int("HyundaiCameraSCC")
     self.is_ldws_car = self.params_op.get_bool("IsLdwsCar")
 
+    self.steerMaxOrg = self.params.STEER_MAX
     self.steerDeltaUpOrg = self.steerDeltaUp = self.steerDeltaUpLC = self.params.STEER_DELTA_UP
     self.steerDeltaDownOrg = self.steerDeltaDown = self.steerDeltaDownLC = self.params.STEER_DELTA_DOWN
 
@@ -144,8 +145,10 @@ class CarController(CarControllerBase):
       steerDeltaDown = self.params_op.get_int("CustomSteerDeltaDown")
       steerDeltaUpLC = self.params_op.get_int("CustomSteerDeltaUpLC")
       steerDeltaDownLC = self.params_op.get_int("CustomSteerDeltaDownLC")
-      if steerMax > 0:
+      if 0 < steerMax <= self.steerMaxOrg:
         self.params.STEER_MAX = steerMax
+      else:
+        self.params.STEER_MAX = self.steerMaxOrg
       if steerDeltaUp > 0:
         self.steerDeltaUp = steerDeltaUp
         #self.params.ANGLE_TORQUE_UP_RATE = steerDeltaUp

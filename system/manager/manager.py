@@ -164,7 +164,7 @@ def get_default_params():
     ("LatMpcJerkCost", "4"),  # 侧向 MPC Jerk 代价系数 (恢复备份值 4)
     ("LatMpcSteeringRateCost", "800"),  # 侧向 MPC 转向速率代价系数 (调低转向更积极; 800=防摇晃平衡值, 备份中的 7 为极激进)
     ("LatMpcInputOffset", "4"),  # 侧向 MPC 路径输入偏置
-    ("CustomSteerMax", "0"),  # 自定义最大转向扭矩上限 (0:用车厂默认, >0:自定义Nm值)
+    ("CustomSteerMax", "0"),  # 自定义最大转向扭矩上限 (0:用车厂默认, >0:原始扭矩值, 单位0.01Nm, 勿超过车型出厂上限)
     ("CustomSteerDeltaUp", "0"),  # 自定义最大增扭速率 (0:用车厂默认, >0:自定义值)
     ("CustomSteerDeltaDown", "0"),  # 自定义最大减扭速率 (0:用车厂默认, >0:自定义值)
     ("CustomSteerDeltaUpLC", "0"),  # 变道时最大增扭速率 (0:用车厂默认, >0:自定义值)

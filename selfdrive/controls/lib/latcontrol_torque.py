@@ -132,6 +132,18 @@ class LatControlTorque(LatControl):
     self.nn_accel_filtered = None
 
 
+  def reset(self):
+    super().reset()
+    self.pid.reset()
+    self.actual_curvature_ema = 0.0
+    self.nn_accel_filtered = None
+    if self.use_nnff:
+      self.pitch.initialized = False
+      self.pitch.x = 0.0
+      self.roll_deque.clear()
+      self.lateral_accel_desired_deque.clear()
+
+
   def update_live_torque_params(self, latAccelFactor, latAccelOffset, friction):
     if self.lateralTorqueCustom > 0:
       return
@@ -156,10 +168,14 @@ class LatControlTorque(LatControl):
         self.pid.k_f = lateralTorqueKf
         self.pid._k_d = [[0], [lateralTorqueKd]]
         self.torque_params.latAccelOffset = self.latAccelOffset_default
-      elif self.lateralTorqueCustom > 1:  # 1 -> 0, reset to default
+      elif self.lateralTorqueCustom > 0:  # 上一帧>0 且当前=0：恢复出厂增益
         self.torque_params.latAccelFactor = self.latAccelFactor_default
         self.torque_params.friction = self.friction_default
         self.torque_params.latAccelOffset = self.latAccelOffset_default
+        self.pid._k_p = [[0], [self.torque_params.kp]]
+        self.pid._k_i = [[0], [self.torque_params.ki]]
+        self.pid.k_f = self.torque_params.kf
+        self.pid._k_d = [[0], [0.0]]
       self.lateralTorqueCustom = lateralTorqueCustom
 
     pid_log = log.ControlsState.LateralTorqueState.new_message()
