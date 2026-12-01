@@ -5,6 +5,7 @@ import numpy as np
 
 from cereal import log
 from openpilot.common.filter_simple import FirstOrderFilter
+from openpilot.common.realtime import DT_CTRL
 from openpilot.selfdrive.modeld.constants import ModelConstants
 from openpilot.selfdrive.controls.lib.drive_helpers import CONTROL_N
 
@@ -128,6 +129,7 @@ class LatControlTorque(LatControl):
       self.past_future_len = len(self.past_times) + len(self.nn_future_times)
 
     self.actual_curvature_ema = 0.0
+    self.nn_accel_filtered = None
 
 
   def update_live_torque_params(self, latAccelFactor, latAccelOffset, friction):
@@ -167,6 +169,7 @@ class LatControlTorque(LatControl):
       pid_log.active = False
       angle_steers_des = float(CS.steeringAngleDeg)
       self.actual_curvature_ema = 0.0
+      self.nn_accel_filtered = None
     else:
       angle_steers_des = math.degrees(VM.get_steer_from_curvature(-desired_curvature, CS.vEgo, params.roll))
       angle_steers_des += params.angleOffsetDeg
@@ -216,11 +219,18 @@ class LatControlTorque(LatControl):
 
       model_good = model_data is not None and len(model_data.orientation.x) >= CONTROL_N
       if model_good and (self.use_nnff or self.use_nnff_lite):
+        # 日志显示模型加速度原始值含高频噪声，先做 0.15s 一阶低通再喂给 NNFF
+        accel_y = np.array(model_data.acceleration.y)
+        if self.nn_accel_filtered is None or len(self.nn_accel_filtered) != len(accel_y):
+          self.nn_accel_filtered = accel_y.copy()
+        else:
+          alpha = DT_CTRL / (0.15 + DT_CTRL)
+          self.nn_accel_filtered = alpha * accel_y + (1.0 - alpha) * self.nn_accel_filtered
         # prepare "look-ahead" desired lateral jerk
         lookahead = np.interp(CS.vEgo, self.friction_look_ahead_bp, self.friction_look_ahead_v)
         friction_upper_idx = next((i for i, val in enumerate(ModelConstants.T_IDXS) if val > lookahead), 16)
-        predicted_lateral_jerk = get_predicted_lateral_jerk(model_data.acceleration.y, self.t_diffs)
-        desired_lateral_jerk = (np.interp(self.desired_lat_jerk_time, ModelConstants.T_IDXS, model_data.acceleration.y) - desired_lateral_accel) / self.desired_lat_jerk_time
+        predicted_lateral_jerk = get_predicted_lateral_jerk(self.nn_accel_filtered, self.t_diffs)
+        desired_lateral_jerk = (np.interp(self.desired_lat_jerk_time, ModelConstants.T_IDXS, self.nn_accel_filtered) - desired_lateral_accel) / self.desired_lat_jerk_time
         lookahead_lateral_jerk = get_lookahead_value(predicted_lateral_jerk[LAT_PLAN_MIN_IDX:friction_upper_idx], desired_lateral_jerk)
 
         if self.use_steering_angle or lookahead_lateral_jerk == 0.0:
@@ -246,7 +256,7 @@ class LatControlTorque(LatControl):
         past_rolls = [self.roll_deque[min(len(self.roll_deque)-1, i)] for i in self.history_frame_offsets]
         future_rolls = [roll_pitch_adjust(np.interp(t, ModelConstants.T_IDXS, model_data.orientation.x) + roll, np.interp(t, ModelConstants.T_IDXS, model_data.orientation.y) + pitch) for t in adjusted_future_times]
         past_lateral_accels_desired = [self.lateral_accel_desired_deque[min(len(self.lateral_accel_desired_deque)-1, i)] for i in self.history_frame_offsets]
-        future_planned_lateral_accels = [np.interp(t, ModelConstants.T_IDXS, model_data.acceleration.y) for t in adjusted_future_times]
+        future_planned_lateral_accels = [np.interp(t, ModelConstants.T_IDXS, self.nn_accel_filtered) for t in adjusted_future_times]
 
         # compute NNFF error response
         nnff_setpoint_input = [CS.vEgo, setpoint, lateral_jerk_setpoint, roll] \
@@ -297,17 +307,25 @@ class LatControlTorque(LatControl):
                                             friction_input, lateral_accel_deadzone, friction_compensation=True,
                                             gravity_adjusted=True)
       # 引入动态反馈误差死区，抑制直道微抖动与低速锯齿/画龙调整
-      error_deadzone = float(np.interp(CS.vEgo, [0.0, 5.0, 20.0], [0.04, 0.02, 0.003]))
+      # 日志显示高速段误差高频 sigma 约 0.0073，原 0.003 无法覆盖，提高到 0.006
+      error_deadzone = float(np.interp(CS.vEgo, [0.0, 5.0, 20.0], [0.04, 0.02, 0.006]))
       if abs(pid_log.error) < error_deadzone:
         pid_log.error = 0.0
       else:
         pid_log.error = pid_log.error - sign(pid_log.error) * error_deadzone
 
-      freeze_integrator = steer_limited_by_controls or CS.steeringPressed or CS.vEgo < 5
+      # 1~5 m/s 不再完全冻结积分：日志中低速方向盘角速度 sigma 达 34 deg/s，
+      # 完全冻结会让路面横坡等稳态偏差只能靠 P 反复修正。这里用小增益慢泄漏并夹紧。
+      low_speed_integrator = 1.0 <= CS.vEgo < 5.0 and not steer_limited_by_controls and not CS.steeringPressed
+      freeze_integrator = steer_limited_by_controls or CS.steeringPressed or (not low_speed_integrator and CS.vEgo < 5.0)
+      k_i_scale = 0.05 if low_speed_integrator else 1.0
       output_torque = self.pid.update(pid_log.error,
                                       feedforward=ff,
                                       speed=CS.vEgo,
-                                      freeze_integrator=freeze_integrator)
+                                      freeze_integrator=freeze_integrator,
+                                      k_i_scale=k_i_scale)
+      if low_speed_integrator:
+        self.pid.i = float(np.clip(self.pid.i, -0.15, 0.15))
 
       pid_log.active = True
       pid_log.p = float(self.pid.p)

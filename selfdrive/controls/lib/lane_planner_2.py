@@ -165,7 +165,9 @@ class LanePlanner:
     raw_offset_curve = np.interp(abs(curve_speed), [40, 50, 200, 250], [0.0, self.adjustCurveOffset, 0.0, 0.0]) * np.sign(curve_speed)
     if not hasattr(self, 'offset_curve_ema'):
       self.offset_curve_ema = raw_offset_curve
-    self.offset_curve_ema = 0.02 * raw_offset_curve + 0.98 * self.offset_curve_ema
+    # 入弯时快速建立外偏补偿，出弯时缓慢回落，避免弯道居中修正迟到
+    alpha = 0.10 if abs(raw_offset_curve) > abs(self.offset_curve_ema) else 0.02
+    self.offset_curve_ema = alpha * raw_offset_curve + (1.0 - alpha) * self.offset_curve_ema
     offset_curve = self.offset_curve_ema
 
     offset_lane = 0.0

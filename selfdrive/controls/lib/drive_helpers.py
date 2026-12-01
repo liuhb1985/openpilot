@@ -51,10 +51,10 @@ def get_lag_adjusted_curvature(CP, v_ego, psis, curvatures, steer_actuator_delay
   # curve -> straight or reverse curve
   if v_ego > 5 and abs(current_curvature_desired) > 0.002 and \
      (abs(future_curvature_desired) < 0.001 or np.sign(current_curvature_desired) != np.sign(future_curvature_desired)):
-    psis_damping = 0.2
+    psis_damping = 0.5
   else:
     psis_damping = 1.0
-  #psi *= psis_damping
+  psi *= psis_damping
 
 
   average_curvature_desired = psi / distance
