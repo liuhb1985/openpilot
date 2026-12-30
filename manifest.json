@@ -1,5 +1,5 @@
 {
-  "generatedAt": 1798606600,
+  "generatedAt": 1798609907,
   "branch": "cpv9-pc-dst-logs",
   "remote": "git@github.com:liuhb1985/openpilot.git",
   "logDir": "/home/peter/openpilot/logs/auto_drive",
@@ -206,7 +206,7 @@
     }
   },
   "status": {
-    "time": 1798605030,
+    "time": 1798609786,
     "state": "unknown",
     "vEgo": 0.0,
     "cruiseEnabled": false,
@@ -229,7 +229,7 @@
     "recording": false,
     "currentFile": "",
     "bufferedEvents": 0,
-    "prerollEvents": 2331,
+    "prerollEvents": 5931,
     "savedFiles": 0,
     "savedEvents": 0,
     "lastSaved": "",
