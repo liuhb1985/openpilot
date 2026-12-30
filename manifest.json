@@ -1,178 +1,248 @@
 {
-  "generatedAt": 1795857536,
+  "generatedAt": 1798606600,
   "branch": "cpv9-pc-dst-logs",
   "remote": "git@github.com:liuhb1985/openpilot.git",
   "logDir": "/home/peter/openpilot/logs/auto_drive",
   "files": {
-    "auto_drive_20261127_130023_20261127_130023_s01.bz2": {
-      "size": 9979682,
-      "sha256": "e677eb6db961edc5a0c3b5c68e483fea5afa4f919c7eaac544f75b79575a0deb",
-      "mtime": 1795755753
+    "auto_drive_20261128_175547_20261128_172339_s32.bz2": {
+      "size": 10532228,
+      "sha256": "0d875b91ba93df960a49623a89def1cbee062672e95797dccb6aaa5a5eb1b6b2",
+      "mtime": 1795859810
     },
-    "auto_drive_20261127_130213_20261127_130213_s01.bz2": {
-      "size": 9853528,
-      "sha256": "d5b4330680ff15666b91fa7bb43e0839682148f7cefb52a9ee26cf6aae28a1fc",
-      "mtime": 1795755798
+    "auto_drive_20261128_175650_20261128_172339_s33.bz2": {
+      "size": 10623013,
+      "sha256": "d125ad582f59563ca3bd391630e47b62f7cf07e96bc16e319642b4d55a73351e",
+      "mtime": 1795859873
     },
-    "auto_drive_20261127_130318_20261127_130213_s02.bz2": {
-      "size": 10608564,
-      "sha256": "10d363d08ca47510f73ed7f89b8d1e05456878e2fdd3ee440805cb35638cf223",
-      "mtime": 1795755861
+    "auto_drive_20261128_175753_20261128_172339_s34.bz2": {
+      "size": 10183450,
+      "sha256": "fb66bb03ad0227a7cbbe26ad583e4bf973b1f6ad44f8bc24a5408a9dd7ce2b33",
+      "mtime": 1795859935
     },
-    "auto_drive_20261127_130441_20261127_130441_s01.bz2": {
-      "size": 2340622,
-      "sha256": "a8414ec151c9e3aa119c9186fb203231eb75f754c3bfb3c39801318b3de7c776",
-      "mtime": 1795755897
-    },
-    "auto_drive_20261127_131130_20261127_131130_s01.bz2": {
-      "size": 7025854,
-      "sha256": "e59dac55531de66f62e1c2e97d9a850afc1fa35c8ddfc5cf2af36dae72de3e48",
-      "mtime": 1795756332
-    },
-    "auto_drive_20261127_131212_20261127_131212_s01.bz2": {
-      "size": 3598431,
-      "sha256": "69d6bd77edf73ff54dca4cecc1c3f495323ec2b4fd7b5c3cbff3acbf75c1580f",
-      "mtime": 1795756350
-    },
-    "auto_drive_20261127_131959_20261127_131959_s01.bz2": {
-      "size": 11666336,
-      "sha256": "f92813df8ccb7518f67ffb7e6eb4dd827819d5af516397d3c34f940c35897e91",
-      "mtime": 1795756864
-    },
-    "auto_drive_20261127_132104_20261127_131959_s02.bz2": {
-      "size": 10730711,
-      "sha256": "c016b93b26de72b1b1fb5e9e4b5f358b1307903893d10d590b8a3bbb86b61e2c",
-      "mtime": 1795756929
-    },
-    "auto_drive_20261127_132209_20261127_131959_s03.bz2": {
-      "size": 10486796,
-      "sha256": "43753888469d2d6aef8061ca7c5862b8252c019615db6c30165672d9f72f57c5",
-      "mtime": 1795756992
-    },
-    "auto_drive_20261127_132312_20261127_131959_s04.bz2": {
-      "size": 5869805,
-      "sha256": "4ae2bc7b001e82a41e04dea44974f9c0f435b12ffca25246b07db7ad800accec",
-      "mtime": 1795757029
-    },
-    "auto_drive_20261127_173200_20261127_173200_s01.bz2": {
+    "auto_drive_20261128_175855_20261128_172339_s35.bz2": {
       "size": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "mtime": 1795771982
+      "mtime": 1795859997
     },
-    "auto_drive_20261127_175450_20261127_175450_s01.bz2": {
-      "size": 9727788,
-      "sha256": "06b7d5e8798cec1091eee1e41feeb43828572637b413185879063e7e59a34933",
-      "mtime": 1795773352
+    "auto_drive_20261128_180038_20261128_180038_s01.bz2": {
+      "size": 9741200,
+      "sha256": "0efe9a20f206ff08e2aa54e4ee8afe3d883e5035df530be4fb7e565e175c304a",
+      "mtime": 1795860101
     },
-    "auto_drive_20261127_175552_20261127_175450_s02.bz2": {
-      "size": 10187305,
-      "sha256": "3ec50d1c58c13c5ce5735162523824c4fa386c5d5ef3743d2577a5d4319cd30b",
-      "mtime": 1795773415
+    "auto_drive_20261128_180141_20261128_180038_s02.bz2": {
+      "size": 10553486,
+      "sha256": "10228a05427dbf881fbf318895e19c2d57bd69970763b55e47c672b1a560a541",
+      "mtime": 1795860165
     },
-    "auto_drive_20261127_175655_20261127_175450_s03.bz2": {
-      "size": 10223453,
-      "sha256": "56b8cd147d6d9a140377369fd64a0195711bf6c610184d365ca41b9a58bccfa0",
-      "mtime": 1795773479
+    "auto_drive_20261128_180245_20261128_180038_s03.bz2": {
+      "size": 10778976,
+      "sha256": "7d77309b808bcfb585941125a6cc78fae013ee3b043070dc316578cd9ada6fa7",
+      "mtime": 1795860228
     },
-    "auto_drive_20261127_175759_20261127_175450_s04.bz2": {
-      "size": 10546306,
-      "sha256": "35e4ce4263a917d41e66d328efce63eacf63b33d8497297e3ab5d3b203e90dc5",
-      "mtime": 1795773542
+    "auto_drive_20261128_180348_20261128_180038_s04.bz2": {
+      "size": 10602132,
+      "sha256": "f4fedcc8a8dbcc9cd046bbbfe17618bed57742cd41ac99fb43526c49d76f5a1b",
+      "mtime": 1795860292
     },
-    "auto_drive_20261127_175902_20261127_175450_s05.bz2": {
-      "size": 745204,
-      "sha256": "c143e12d78744b936edcefff01d30c54cd26ce363747e6f16ee54a13c630c898",
-      "mtime": 1795773544
+    "auto_drive_20261128_180452_20261128_180038_s05.bz2": {
+      "size": 10686199,
+      "sha256": "47cac51f1503dcf18df5ab5848a25582a6913d376df3b305020deb6b22ba121a",
+      "mtime": 1795860355
     },
-    "auto_drive_20261127_175928_20261127_175928_s01.bz2": {
-      "size": 11710078,
-      "sha256": "d7e26143dafe197d65c35054f78ce602662a3bf7978f0a41a701ea2df7f760e2",
-      "mtime": 1795773632
+    "auto_drive_20261128_180555_20261128_180038_s06.bz2": {
+      "size": 10571685,
+      "sha256": "4b6775455edbf365629d93d037115df5ecb9c8db4a76aa1c2da7e030a2b21c5a",
+      "mtime": 1795860417
     },
-    "auto_drive_20261127_180032_20261127_175928_s02.bz2": {
-      "size": 2141158,
-      "sha256": "eff3827aea887d3566e25f0682bcd163d3dd83e91045db3cb20da5a19e53fa86",
-      "mtime": 1795773643
+    "auto_drive_20261128_180657_20261128_180038_s07.bz2": {
+      "size": 10436903,
+      "sha256": "04bc242722316802579b058e1f382015a7ca3c1c7dadd3b5e495fb44bf1794c6",
+      "mtime": 1795860480
     },
-    "auto_drive_20261127_180142_20261127_180142_s01.bz2": {
-      "size": 6514227,
-      "sha256": "568189fad4b5808da853461f0cfaabb3c016e0131e4e0be46945b4f34537793e",
-      "mtime": 1795773734
+    "auto_drive_20261128_180800_20261128_180038_s08.bz2": {
+      "size": 10412161,
+      "sha256": "eb345e217c76f3f4a880aa6fd56691e75b24db74863c50099e6e5bc717e4e641",
+      "mtime": 1795860542
     },
-    "auto_drive_20261127_180313_20261127_180313_s01.bz2": {
-      "size": 8050447,
-      "sha256": "70994e50bbc065129eaf41a8a070b1d9a1a81eb301f261d3aa268d2eea82c7d6",
-      "mtime": 1795773834
+    "auto_drive_20261128_180902_20261128_180038_s09.bz2": {
+      "size": 10434015,
+      "sha256": "90b83ff4817a3b3fd7ac8b5eb4411dded763607ae2a34c299115f4f836807d80",
+      "mtime": 1795860604
     },
-    "auto_drive_20261127_180358_20261127_180358_s01.bz2": {
-      "size": 11468521,
-      "sha256": "261decc3db1b867f00fc287c00d64c0b365e8229f072be285ae3f3983146a5c5",
-      "mtime": 1795773902
+    "auto_drive_20261128_181004_20261128_180038_s10.bz2": {
+      "size": 10276377,
+      "sha256": "f0389c8ceee7cbf637f6c493cd6b262cc6abf2d77f42b3bc542a880563fcd7a1",
+      "mtime": 1795860666
     },
-    "auto_drive_20261127_180502_20261127_180358_s02.bz2": {
-      "size": 10065507,
-      "sha256": "97d013a1e267412247ba550616419b5058075ac3fe263fb438f6892daffa2186",
-      "mtime": 1795773965
+    "auto_drive_20261128_181106_20261128_180038_s11.bz2": {
+      "size": 10230533,
+      "sha256": "b89cc88f34829a64ffb3acb12df7332a3070b1aef9a89221c20848a3ef23f1c8",
+      "mtime": 1795860728
     },
-    "auto_drive_20261127_180605_20261127_180358_s03.bz2": {
-      "size": 1267998,
-      "sha256": "25d7dc5ac3b05cc6d4cf988e4ec4b9b3c696f1a065d3f28bb2751ad70f9d1279",
-      "mtime": 1795773971
+    "auto_drive_20261128_181208_20261128_180038_s12.bz2": {
+      "size": 9991101,
+      "sha256": "030ceef2268a66e2e798251d9299af6c359ab98a892956612329907a6dd36b6d",
+      "mtime": 1795860790
     },
-    "auto_drive_20261128_170956_20261128_170956_s01.bz2": {
-      "size": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "mtime": 1795857058
+    "auto_drive_20261128_181310_20261128_180038_s13.bz2": {
+      "size": 10042166,
+      "sha256": "ab61dba16e3df36f4d2308b61fe64fe4ef9ded0c9b79ff9f22bd9e061f31b7a6",
+      "mtime": 1795860852
     },
-    "auto_drive_20261128_171630_20261128_171630_s01.bz2": {
-      "size": 9566805,
-      "sha256": "0db79d809c985f4dd1e023816afb122c3ef16e298aaf6fa207972bcaf22adbb4",
-      "mtime": 1795857452
+    "auto_drive_20261128_181412_20261128_180038_s14.bz2": {
+      "size": 10080736,
+      "sha256": "cb21cbb8e098d87811b75c81f382628ff58a97269587acf1566a63b69f6e5914",
+      "mtime": 1795860914
     },
-    "auto_drive_20261128_171732_20261128_171630_s02.bz2": {
-      "size": 2322378,
-      "sha256": "4b19605d07e918178f924631afeed4418394a73823b899999bdf66518049403e",
-      "mtime": 1795857466
+    "auto_drive_20261128_181514_20261128_180038_s15.bz2": {
+      "size": 10077894,
+      "sha256": "cb7ec832a280e682c9898c304ccc2b24e6f6054faeb7389b9f0e087264b56b7b",
+      "mtime": 1795860976
+    },
+    "auto_drive_20261128_181617_20261128_180038_s16.bz2": {
+      "size": 10067469,
+      "sha256": "b525f802513745bb129060aa543d81608579ab1672d1a9cca791cbb56d2f6b16",
+      "mtime": 1795861039
+    },
+    "auto_drive_20261128_181719_20261128_180038_s17.bz2": {
+      "size": 10107414,
+      "sha256": "8f6af401a7807c52a0bab37954ee5efb38358a04b960a9ea989142335dc49dca",
+      "mtime": 1795861101
+    },
+    "auto_drive_20261128_181821_20261128_180038_s18.bz2": {
+      "size": 10102740,
+      "sha256": "70ad544f7cbaab2b8eb20ec8504007ba5b1903de9d2c49ebff8c55099d8ae919",
+      "mtime": 1795861163
+    },
+    "auto_drive_20261128_181923_20261128_180038_s19.bz2": {
+      "size": 9999193,
+      "sha256": "95f7afdbbb2edda43fb3c015c81eaa4a248f6c9a5193fb46415c6c75dc274044",
+      "mtime": 1795861225
+    },
+    "auto_drive_20261128_182026_20261128_180038_s20.bz2": {
+      "size": 10064679,
+      "sha256": "b7f2d02ccc5a6a76ea6a6b0c79dc16ae5e369a91fa8a0a93ade9020c1726d13b",
+      "mtime": 1795861288
+    },
+    "auto_drive_20261128_182128_20261128_180038_s21.bz2": {
+      "size": 9543323,
+      "sha256": "97109b1efb17dc7c4fac93300e1817e0c3adfb41b310444d9ad52d30854e09d9",
+      "mtime": 1795861348
+    },
+    "auto_drive_20261128_182255_20261128_182255_s01.bz2": {
+      "size": 5647356,
+      "sha256": "54c68b75a62ba25a9666d249a9ee5bfc051edcca5aa1bd8b79dfcedc6e8bd034",
+      "mtime": 1795861400
+    },
+    "auto_drive_20261128_182341_20261128_182341_s01.bz2": {
+      "size": 11572694,
+      "sha256": "af657bf6d0510265175feed08d69a837bb57d5c916b70fe481706e3df78009b6",
+      "mtime": 1795861483
+    },
+    "auto_drive_20261128_182444_20261128_182341_s02.bz2": {
+      "size": 10115915,
+      "sha256": "222240ff1292815a2da9a327a98d9208e0a7281f95b1109f0e0d3b4ae1620794",
+      "mtime": 1795861546
+    },
+    "auto_drive_20261128_182546_20261128_182341_s03.bz2": {
+      "size": 1436419,
+      "sha256": "8d21ee064c6306ff326f6caf4a9b2fa7a4feaa589f5e39b3bf90ad599295ce64",
+      "mtime": 1795861554
+    },
+    "auto_drive_20261128_182611_20261128_182611_s01.bz2": {
+      "size": 10340740,
+      "sha256": "c74aeef60a6c12e5493f6da6f080a3055ec752e93a95ded6e16af9ddec1c16eb",
+      "mtime": 1795861633
+    },
+    "auto_drive_20261128_182713_20261128_182611_s02.bz2": {
+      "size": 6894466,
+      "sha256": "06ae5ad82fac0213c24130df2285b60479cb54e90351dc7fd9e4aa540b78611b",
+      "mtime": 1795861676
+    },
+    "auto_drive_20261128_182810_20261128_182810_s01.bz2": {
+      "size": 11481486,
+      "sha256": "c32d2e2c48461ce53c48ccba1a6c3cb706c08356df43b5b609d232616ca8412f",
+      "mtime": 1795861753
+    },
+    "auto_drive_20261128_182913_20261128_182810_s02.bz2": {
+      "size": 7605893,
+      "sha256": "4c8c462a58c8956beff0814dba01779891217e57d95f5c43b192c5107f5e04d0",
+      "mtime": 1795861800
+    },
+    "auto_drive_20261128_183015_20261128_183015_s01.bz2": {
+      "size": 11689603,
+      "sha256": "8a5fbda058a144556e47dff0a8409ca98fdcc8c777f82fb8a1146a63bd697c73",
+      "mtime": 1795861878
+    },
+    "auto_drive_20261128_183118_20261128_183015_s02.bz2": {
+      "size": 10135037,
+      "sha256": "d97b5fcc8cebb4315c8fd8ae0888b642e8431c44800114795f504ff0dde0a16c",
+      "mtime": 1795861940
+    },
+    "auto_drive_20261128_183220_20261128_183015_s03.bz2": {
+      "size": 9965241,
+      "sha256": "81a38d634220fec8e110fccf410dceb04f367b5ba710828455114791137c3e59",
+      "mtime": 1795862002
+    },
+    "auto_drive_20261128_183322_20261128_183015_s04.bz2": {
+      "size": 9957138,
+      "sha256": "fc916cc31167ed01987d8140934fd84852967de31ed2351692ac687f48790560",
+      "mtime": 1795862064
+    },
+    "auto_drive_20261129_093257_20261129_093257_s01.bz2": {
+      "size": 9410198,
+      "sha256": "cdc5147d101169832e81afe05000861185fb4dece1ca65168979ca680f342efd",
+      "mtime": 1795916039
+    },
+    "auto_drive_20261129_093359_20261129_093257_s02.bz2": {
+      "size": 9778421,
+      "sha256": "f045f5e448b99ad88a113eb2e068dd6c952ab7b25b8c3a5423d77057fcc8121e",
+      "mtime": 1795916102
+    },
+    "auto_drive_20261129_093502_20261129_093257_s03.bz2": {
+      "size": 2554381,
+      "sha256": "a27962c3a63634986809ead7371e802236e0edda06eb67f2b1984bdfdf370cb6",
+      "mtime": 1795916117
     }
   },
   "status": {
-    "time": 1795857536,
-    "state": "disabled",
-    "vEgo": 10.914,
+    "time": 1798605030,
+    "state": "unknown",
+    "vEgo": 0.0,
     "cruiseEnabled": false,
     "latActive": false,
-    "steeringAngleDeg": -6.7,
+    "steeringAngleDeg": 0.0,
     "steeringRateDeg": 0.0,
     "steeringPressed": false,
-    "yawRate": -0.0295,
-    "desiredCurvature": 0.00292,
-    "modelCurvature": -0.00254,
+    "yawRate": 0.0,
+    "desiredCurvature": 0.0,
+    "modelCurvature": 0.0,
     "laneChange": "off",
     "desire": "none",
-    "torque": -0.0,
+    "torque": 0.0,
     "torqueError": 0.0,
     "pidP": 0.0,
     "pidI": 0.0,
     "pidF": 0.0,
     "desiredLatAccel": 0.0,
     "actualLatAccel": 0.0,
-    "recording": true,
-    "currentFile": "/home/peter/openpilot/logs/auto_drive/auto_drive_20261128_171825_20261128_171825_s01.bz2",
-    "bufferedEvents": 29385,
-    "prerollEvents": 518,
+    "recording": false,
+    "currentFile": "",
+    "bufferedEvents": 0,
+    "prerollEvents": 2331,
     "savedFiles": 0,
     "savedEvents": 0,
     "lastSaved": "",
-    "driveId": "20261128_171825",
-    "segment": 1,
+    "driveId": "",
+    "segment": 0,
     "logDir": "/home/peter/openpilot/logs/auto_drive",
     "health": {
-      "control": true,
-      "model": true,
-      "lateralPlan": true,
-      "camera": true,
-      "imu": true,
-      "panda": true,
+      "control": false,
+      "model": false,
+      "lateralPlan": false,
+      "camera": false,
+      "imu": false,
+      "panda": false,
       "manager": true
     }
   }
